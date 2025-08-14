@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Amor</title>
+    <style>
+        body {
+            background-color: #f5f0ff;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+            color: #4b0082;
+        }
+        img {
+            max-width: 90%;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        h1 {
+            font-size: 1.8em;
+            margin-top: 20px;
+        }
+        #contador {
+            font-size: 1.5em;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        p {
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>⏳ Nosso tempo juntos ⏳</h1>
+    <img src="FOTO.jpg" alt="Nossa foto">
+    <div id="contador"></div>
+    <p>"Desde o dia em que nossos caminhos se cruzaram,<br>
+    cada segundo ao seu lado é um presente que o tempo não pode apagar."</p>
+
+    <script>
+        const dataInicio = new Date("2024-12-18T00:00:00");
+
+        function atualizarContador() {
+            const agora = new Date();
+            let diferenca = agora - dataInicio;
+
+            const segundos = Math.floor(diferenca / 1000) % 60;
+            const minutos = Math.floor(diferenca / (1000 * 60)) % 60;
+            const horas = Math.floor(diferenca / (1000 * 60 * 60)) % 24;
+            const diasTotais = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+
+            const anos = Math.floor(diasTotais / 365);
+            const meses = Math.floor((diasTotais % 365) / 30);
+            const dias = diasTotais % 30;
+
+            document.getElementById("contador").innerHTML =
+                `${anos} anos, ${meses} meses, ${dias} dias<br>` +
+                `${horas}h ${minutos}m ${segundos}s`;
+        }
+
+        setInterval(atualizarContador, 1000);
+    </script>
+</body>
+</html>
